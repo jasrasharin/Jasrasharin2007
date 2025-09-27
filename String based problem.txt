@@ -1,0 +1,240 @@
+                                                 String based problem
+1)reverse:
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        StringBuilder sb = new StringBuilder(s);
+        String reversed = sb.reverse().toString();
+        System.out.println(reversed);
+    }
+}
+
+2)Delete the blank space:
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        System.out.println(s.replaceAll(" ",""));
+            }
+}
+
+3)Delete the vowels :
+import java.util.Scanner;
+
+public class Solution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine().toLowerCase();
+        String result = "";
+
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c != 'a' && c != 'e' && c != 'i' && c != 'o' && c != 'u') {
+                result += c;
+            }
+        }
+
+        System.out.println(result);
+    }
+}
+
+4)Concatenate the string :
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine().trim();
+        String s1 = sc.nextLine().trim();
+        System.out.println(s+s1);
+        sc.close();
+    }
+}
+
+5)Count the vowels:
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String input = sc.nextLine().toLowerCase();
+        int count = 0;
+        for(int i=0;i< input.length();i++){
+            char ch = input.charAt(i);
+            if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u'){
+                count++;
+            }
+        }
+        System.out.println(count);
+        sc.close();
+    }
+}
+
+6)Count each character in the string:
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        boolean a[] = new boolean[s.length()];
+        for(int i=0;i<s.length();i++){
+            if(a[i]){
+                continue;
+            }else{
+            int cnt = 0;
+            for(int j=0;j<s.length();j++){
+                if(s.charAt(i)==s.charAt(j)){
+                    cnt++;
+                    a[j]=true;
+                }
+            }
+            System.out.println(s.charAt(i)+"   "+cnt);
+            }
+        }
+        
+    }
+}
+
+7)Count vowels, consonants, digits, special characters:
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        int vowels = 0;
+        int consonants = 0;
+        int digits = 0;
+        int specialChars = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (Character.isLetter(c)) {
+                if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' ||
+                    c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U') {
+                    vowels++;
+                } else {
+                    consonants++;
+                }
+            } else if (Character.isDigit(c)) {
+                digits++;
+            } else if (!Character.isWhitespace(c)) {
+                specialChars++;
+            }
+        }
+
+        System.out.println("vowels:" +vowels);
+        System.out.println("consonants:" + consonants);
+        System.out.println("digits:" + digits);
+        System.out.println("special characters:" + specialChars);
+    }
+}
+
+8)Check if string contains only digits:
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        boolean isDigit = true;
+
+        for (char c : s.toCharArray()) {
+            if (!Character.isDigit(c)) {
+                isDigit = false;
+                break;
+            }
+        }
+
+        if (isDigit) {
+            System.out.println("only digits");
+        } else {
+            System.out.println("no");
+        }
+    }
+}
+
+9)String anagram:
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner (System.in);
+        String s = sc.nextLine();
+        String s1 = sc.nextLine();
+        char [] arr1 = s.toLowerCase().toCharArray();
+        char [] arr2 = s1.toLowerCase().toCharArray();
+        Arrays.sort(arr1);
+        Arrays.sort(arr2);
+        s = String.valueOf(arr1);
+        s1 = String.valueOf(arr2);
+        if(s.equals(s1)){
+            System.out.println("The given strings are an anagram");
+        }else{
+            System.out.println("The given strings are not an anagram");
+        }
+    }
+}
+
+10)Alternating Code:
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+
+        if (s.length() < 2) {
+            System.out.println("NO");
+        } else {
+            char first = s.charAt(0);
+            char second = s.charAt(1);
+
+            if (first == second) {
+                System.out.println("NO");
+            } else {
+                boolean isAlternating = true;
+                for (int i = 2; i < s.length(); i++) {
+                    if (i % 2 == 0 && s.charAt(i) != first) {
+                        isAlternating = false;
+                        break;
+                    } else if (i % 2 != 0 && s.charAt(i) != second) {
+                        isAlternating = false;
+                        break;
+                    }
+                }
+
+                if (isAlternating) {
+                    System.out.println("Yes");
+                } else {
+                    System.out.println("No");
+                }
+            }
+        }
+    }
+}
+

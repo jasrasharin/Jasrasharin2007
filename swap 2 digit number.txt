@@ -1,0 +1,21 @@
+swap 2 digit number:
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        sc.close();
+        String s = String.valueOf(n);
+        if(s.length() >= 2){
+            char d1 = s.charAt(0);
+            char d2 = s.charAt(1);
+            String swap = String.valueOf(d2) + String.valueOf(d1);
+            System.out.println(Integer.parseInt(swap));
+        }else if (s.length() == 1){
+            System.out.println("STDOUT");
+        }
+        }
+        }
